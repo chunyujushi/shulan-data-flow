@@ -2,7 +2,7 @@
 
 **数澜 DataFlow** 是一个可在本地部署的开源数据分析平台，适合大数据课程设计、Python 数据分析课程设计和流式计算实验。你可以从一份 CSV 开始，完成数据清洗、联合分析和可视化，也可以用 20 万条分时用电记录复现 Kafka → PyFlink → MySQL 实时监测。
 
-[平台预览](#平台预览) · [快速启动](#启动与停止) · [测试数据](https://gitee.com/chunyu-jushi/shulan-data-flow/tree/master/examples) · [用电监测实践](https://gitee.com/chunyu-jushi/shulan-data-flow/blob/master/energy/README.md) · [作者主页 · 淳雨居士](https://gitee.com/chunyu-jushi)
+[平台预览](#平台预览) · [快速启动](#启动与停止) · [测试数据](#测试数据) · [用电监测实践](#用电监测实践) · [作者主页 · 淳雨居士](https://gitee.com/chunyu-jushi)
 
 ## 平台预览
 
@@ -60,9 +60,25 @@ docker compose ps -a
 
 双击 `stop.bat` 或执行 `docker compose down` 停止本项目，保留 PostgreSQL 和文件卷。不要附加 -v，否则会删除持久化数据。正在运行的任务会中断。单实例 Worker 会在下次启动时标记中断任务。
 
-## 示例数据
+## 测试数据
 
-从 [examples](https://gitee.com/chunyu-jushi/shulan-data-flow/tree/master/examples) 导入电表信息和分时用电记录，选择探索分析 → 用电负荷监测 → 流式监测。两份课程测试表替换了编号和小区名称，保留原始时段与电量，供测试使用。详见 [Kafka → PyFlink → MySQL](https://gitee.com/chunyu-jushi/shulan-data-flow/blob/master/energy/README.md)。会员流失与新闻示例为合成数据。
+| 文件 | 行数 | 用途 |
+| --- | ---: | --- |
+| 电表信息.csv | 300 | 按电表编号关联小区 |
+| 分时用电记录.csv | 200,000 | 计算每 15 分钟的平均负荷 |
+| 会员流失示例.csv | 400 | 二分类和决策树 |
+| 新闻示例.csv | 96 | 主题和点击量分析 |
+
+[打开测试数据目录](https://gitee.com/chunyu-jushi/shulan-data-flow/tree/master/examples) · 也可下载仓库 ZIP，解压后打开 `examples` 文件夹。
+
+## 用电监测实践
+
+1. 启动平台，在数据中心分别导入电表信息和分时用电记录。
+2. 打开探索分析，选中分时用电记录，切换到「用电负荷监测」，检查电表档案是否匹配。
+3. 选择「流式监测」，点击「启动监测」。使用完整示例时，预计 198,800 条有效读数，核验 6,720 个小区时段。
+4. 切换「负荷突增」「持续高负荷」或「缺报」，点击记录定位对应时间与小区。
+
+两份课程测试表替换了编号和小区名称，保留原始时段与电量，供测试使用。详见 [Kafka → PyFlink → MySQL](https://gitee.com/chunyu-jushi/shulan-data-flow/blob/master/energy/README.md)。会员流失与新闻示例为合成数据。
 
 Windows 日常使用 start.bat，更新源码后运行 rebuild.bat。首次启动自动设置本机数据库密码。AI 密钥可选，仅在本机配置。
 
