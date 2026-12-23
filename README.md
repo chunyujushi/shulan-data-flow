@@ -2,7 +2,29 @@
 
 **数澜 DataFlow** 是一个可在本地部署的开源数据分析平台，适合大数据课程设计、Python 数据分析课程设计和流式计算实验。你可以从一份 CSV 开始，完成数据清洗、联合分析和可视化，也可以用 20 万条分时用电记录复现 Kafka → PyFlink → MySQL 实时监测。
 
-[快速启动](#启动与停止) · [测试数据](examples) · [用电监测实践](energy/README.md) · [作者主页 · 淳雨居士](https://gitee.com/chunyu-jushi)
+[平台预览](#平台预览) · [快速启动](#启动与停止) · [测试数据](examples) · [用电监测实践](energy/README.md) · [作者主页 · 淳雨居士](https://gitee.com/chunyu-jushi)
+
+## 平台预览
+
+![数澜 DataFlow 欢迎页](docs/screenshots/welcome.png)
+
+### 工作台与 AI 助手
+
+按日期查看数据量变化，打开「小澜」检查当前数据集的质量、获取图表建议或生成报告。
+
+![工作台展示分时用电记录的七天趋势与小澜助手](docs/screenshots/workspace.png)
+
+### 会员流失决策树
+
+沿分支查看消费类别、年龄和客单价等分组条件，对比各组的样本量与流失率。
+
+![会员流失分析决策树及各节点的分组条件](docs/screenshots/decision-tree.png)
+
+### 实时大屏
+
+通过 Kafka 与 Flink SQL 回放静态数据，对比每秒发送速率、最近 5 秒的类别分布与累计占比。横轴表示回放时间。
+
+![实时大屏展示会员数据回放进度、发送速率与流失占比](docs/screenshots/streaming.png)
 
 ## 课程设计选题与实践
 
