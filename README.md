@@ -2,7 +2,7 @@
 
 **数澜 DataFlow** 是一个可在本地部署的开源数据分析平台，适合大数据课程设计、Python 数据分析课程设计和流式计算实验。你可以从一份 CSV 开始，完成数据清洗、联合分析和可视化，也可以用 20 万条分时用电记录复现 Kafka → PyFlink → MySQL 实时监测。
 
-[平台预览](#平台预览) · [快速启动](#启动与停止) · [测试数据](examples) · [用电监测实践](energy/README.md) · [作者主页 · 淳雨居士](https://gitee.com/chunyu-jushi)
+[平台预览](#平台预览) · [快速启动](#启动与停止) · [测试数据](https://gitee.com/chunyu-jushi/shulan-data-flow/tree/master/examples) · [用电监测实践](https://gitee.com/chunyu-jushi/shulan-data-flow/blob/master/energy/README.md) · [作者主页 · 淳雨居士](https://gitee.com/chunyu-jushi)
 
 ## 平台预览
 
@@ -62,7 +62,7 @@ docker compose ps -a
 
 ## 示例数据
 
-从 [examples](examples) 导入电表信息和分时用电记录，选择探索分析 → 用电负荷监测 → 流式监测。两份课程测试表替换了编号和小区名称，保留原始时段与电量，供测试使用。详见 [Kafka → PyFlink → MySQL](energy/README.md)。会员流失与新闻示例为合成数据。
+从 [examples](https://gitee.com/chunyu-jushi/shulan-data-flow/tree/master/examples) 导入电表信息和分时用电记录，选择探索分析 → 用电负荷监测 → 流式监测。两份课程测试表替换了编号和小区名称，保留原始时段与电量，供测试使用。详见 [Kafka → PyFlink → MySQL](https://gitee.com/chunyu-jushi/shulan-data-flow/blob/master/energy/README.md)。会员流失与新闻示例为合成数据。
 
 Windows 日常使用 start.bat，更新源码后运行 rebuild.bat。首次启动自动设置本机数据库密码。AI 密钥可选，仅在本机配置。
 
