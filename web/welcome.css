@@ -1,0 +1,472 @@
+.welcome {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 8% 68%, #004a934d, transparent 42%),
+    radial-gradient(ellipse at 90% 65%, #5514cb42, transparent 48%),
+    radial-gradient(ellipse at 50% 48%, #151d56, transparent 64%), #050a20;
+  color: #f5f8ff;
+  display: grid;
+  place-items: center;
+  font-family: Inter, "Microsoft YaHei", system-ui, sans-serif;
+}
+.welcome canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+}
+.welcomeTop,
+.welcomeTop > div,
+.welcomeTop small,
+.welcomeFoot,
+.eyebrow {
+  display: flex;
+  align-items: center;
+}
+.welcomeTop {
+  position: absolute;
+  top: 5%;
+  width: 90%;
+  justify-content: space-between;
+}
+.welcomeTop > div {
+  font-size: 19px;
+  font-weight: 650;
+  gap: 7px;
+}
+.welcomeTop > div .tideMark {
+  margin-right: 4px;
+}
+.welcomeTop span {
+  font-size: 16px;
+}
+.welcomeTop small {
+  font-size: 13px;
+  color: #cedafb;
+  gap: 10px;
+}
+.welcomeTop i {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  color: #90adff;
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor;
+}
+.welcomeTop .ok i {
+  color: #48efc1;
+}
+.welcomeTop .warn i {
+  color: #ffb255;
+}
+.welcomeMain {
+  position: relative;
+  text-align: center;
+  margin-bottom: 9vh;
+}
+.eyebrow {
+  justify-content: center;
+  color: #9daefa;
+  font-size: clamp(9px, 1vw, 13px);
+  letter-spacing: 0.35em;
+  gap: 18px;
+}
+.eyebrow:before,
+.eyebrow:after {
+  content: "";
+  width: 46px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #879cff);
+}
+.eyebrow:after {
+  transform: rotate(180deg);
+}
+.welcome h1 {
+  font-size: clamp(40px, 7.8vw, 122px);
+  line-height: 1.24;
+  font-weight: 750;
+  margin: 22px 0 14px;
+  letter-spacing: -0.055em;
+}
+.welcome h1 span {
+  background: linear-gradient(
+    110deg,
+    #8cfaff,
+    #85b6ff 35%,
+    #aa8aff 69%,
+    #f2baff
+  );
+  background-clip: text;
+  color: transparent;
+}
+.welcomeMain p {
+  color: #c6d2f2;
+  font-size: clamp(13px, 1.4vw, 20px);
+  letter-spacing: 0.13em;
+  margin: 0;
+}
+.welcome .welcomeMain button {
+  border-radius: 32px;
+  padding: 15px 33px;
+  margin-top: clamp(26px, 6vh, 62px);
+  gap: 20px;
+  font-weight: 600;
+  font-size: 17px;
+  background: linear-gradient(115deg, #346cfa, #6552ff 55%, #854afa);
+  color: white;
+  border: 1px solid #ffffff68;
+  box-shadow:
+    inset 0 2px 6px #ffffff38,
+    0 0 0 6px #776bff18,
+    0 10px 42px #434afd88;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.welcomeMain button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 46px #6d53ffad;
+}
+.welcomeMain button svg {
+  transition: transform 0.3s;
+}
+.welcomeMain button:hover svg {
+  transform: translateX(5px);
+}
+.welcomeFoot {
+  position: absolute;
+  bottom: 5%;
+  justify-content: center;
+  color: #b8c5e2;
+  font-size: 13px;
+}
+.welcomeFoot span {
+  padding: 0 23px;
+  line-height: 1.2;
+}
+.welcomeFoot span + span {
+  border-left: 1px solid #879dce55;
+}
+.welcomeFoot b {
+  color: #eef4ff;
+  font-size: 16px;
+  margin-right: 3px;
+}
+.whaleScene {
+  width: min(92vw, 420px, 63vh);
+  aspect-ratio: 2;
+  position: relative;
+  margin: auto;
+  pointer-events: none;
+}
+.seaLight {
+  position: absolute;
+  inset: -35% -8% -20%;
+  background: radial-gradient(
+    ellipse,
+    #2dbbff30,
+    #285dff12 42%,
+    transparent 68%
+  );
+}
+.seaSurface {
+  position: absolute;
+  width: 100%;
+  height: 30%;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse,
+    #edffff 0%,
+    #68faff 2%,
+    #278cff80 12%,
+    #0a83f132 32%,
+    transparent 65%
+  );
+}
+.seaSurface::after {
+  content: "";
+  position: absolute;
+  inset: 48% -10%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #52daffe8,
+    white,
+    #778eff,
+    transparent
+  );
+  border-radius: 100%;
+}
+.seaSurface i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid #56caff;
+  box-shadow:
+    0 1px 6px #218aff8c,
+    inset 0 1px 5px #4dbfff65;
+  transform: scale(0.72);
+  opacity: 0.45;
+}
+.seaSurface i:nth-child(2) {
+  transform: scale(0.45);
+  border-color: #bcfaff;
+}
+.seaSurface i:nth-child(3) {
+  transform: scale(0.94);
+  opacity: 0.14;
+}
+.whaleRise {
+  position: absolute;
+  width: 34%;
+  left: 33%;
+  bottom: 24%;
+  filter: drop-shadow(0 6px 14px #288bff60);
+}
+.whaleFloat {
+  position: relative;
+}
+.whaleFloat img {
+  display: block;
+  width: 100%;
+}
+.whaleFloat i {
+  position: absolute;
+  left: 43%;
+  top: 57%;
+  width: 34%;
+  height: 34%;
+  background: radial-gradient(circle, white 12%, #ffecad 38%, transparent 72%);
+  clip-path: polygon(
+    50% 0,
+    57% 42%,
+    100% 50%,
+    57% 58%,
+    50% 100%,
+    43% 58%,
+    0 50%,
+    43% 42%
+  );
+}
+.spray {
+  position: absolute;
+  inset: 0;
+}
+.spray i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #c4fbff;
+  box-shadow: 0 0 7px 1px #4fd5ff;
+  opacity: 0;
+}
+.boot h2 {
+  margin: 20px 0 0;
+  font-size: clamp(15px, 2vw, 18px);
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  color: #e0efff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .whaleScene:not(.paused) .whaleRise {
+    animation: breach 0.84s cubic-bezier(0.18, 0.7, 0.24, 1) both;
+  }
+  .whaleScene:not(.paused) .whaleFloat {
+    animation: drift 3s 0.84s ease-in-out infinite;
+  }
+  .whaleScene:not(.paused) .whaleFloat i {
+    animation: glimmer 2s 0.22s ease-in-out infinite both;
+  }
+  .whaleScene:not(.paused) .seaSurface i {
+    animation: swell 2.4s ease-out infinite;
+  }
+  .whaleScene:not(.paused) .seaSurface i:nth-child(2) {
+    animation-delay: -0.8s;
+  }
+  .whaleScene:not(.paused) .seaSurface i:nth-child(3) {
+    animation-delay: -1.6s;
+  }
+  .whaleScene:not(.paused) .spray i {
+    animation: droplets 1.8s ease-out infinite;
+  }
+}
+@keyframes breach {
+  0% {
+    transform: translate(-12%, 50%) scale(0.58) rotate(13deg);
+    opacity: 0;
+  }
+  32% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(-6%) rotate(-5deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes drift {
+  50% {
+    transform: translateY(-6%) rotate(-4deg);
+  }
+}
+@keyframes glimmer {
+  0%,
+  55%,
+  100% {
+    opacity: 0;
+    transform: rotate(-35deg) scale(0.12);
+  }
+  24% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1.08);
+  }
+}
+@keyframes swell {
+  0% {
+    transform: scale(0.13);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes droplets {
+  0% {
+    opacity: 0;
+    transform: translate(16px, 24px) scale(0.25);
+  }
+  30% {
+    opacity: 1;
+  }
+  78%,
+  100% {
+    opacity: 0;
+    transform: translate(-12px, -32px) scale(0.5);
+  }
+}
+@media (max-width: 600px) {
+  .welcome h1 {
+    font-size: 11vw;
+  }
+  .eyebrow {
+    gap: 8px;
+    letter-spacing: 0.2em;
+  }
+  .welcomeFoot span {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .welcomeFoot b {
+    font-size: 13px;
+  }
+  .welcomeMain p {
+    letter-spacing: 0.04em;
+  }
+}
+@media (max-height: 510px) {
+  .welcomeMain {
+    margin: 0;
+  }
+  .welcome h1 {
+    font-size: 44px;
+    margin: 5px 0;
+  }
+  .welcomeMain .eyebrow {
+    display: none;
+  }
+  .welcome .welcomeMain button {
+    margin-top: 16px;
+    padding: 9px 25px;
+  }
+  .boot h2 {
+    margin-top: 8px;
+  }
+}
+.welcome {
+  z-index: 1200;
+  will-change: opacity;
+}
+body:has(.welcome) {
+  overflow: hidden;
+}
+.welcomeMain {
+  grid-area: 1/1;
+}
+.welcome canvas {
+  animation: flowA 9s ease-in-out infinite alternate;
+  transform-origin: 50% 72%;
+}
+.welcome canvas + canvas {
+  animation: flowB 11s ease-in-out infinite alternate;
+}
+@keyframes flowA {
+  from {
+    transform: translate3d(-2%, 1%, 0) scale(1.09, 1.13) skewY(-2deg);
+    opacity: 0.85;
+  }
+  to {
+    transform: translate3d(2%, -1%, 0) scale(1.07, 1.21) skewY(2deg);
+    opacity: 1;
+  }
+}
+@keyframes flowB {
+  from {
+    transform: translate3d(3%, 0, 0) scale(1.11, 1.15) skewY(2deg);
+  }
+  to {
+    transform: translate3d(-3%, 2%, 0) scale(1.1, 1.18) skewY(-2deg);
+    opacity: 0.82;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome canvas,
+  .welcome canvas + canvas {
+    animation: none;
+  }
+}
+.welcomeTop {
+  z-index: 2;
+}
+.welcomeTop .dockName {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  font-weight: inherit;
+  white-space: nowrap;
+}
+.welcome:not(.docked) .welcomeTop > div,
+.welcome.docked .whaleRise {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .docked .dockName {
+    animation: dockNameIn 0.36s 0.62s ease-out backwards;
+  }
+  .docked .welcomeTop .tideMark {
+    animation: dockGlow 0.58s 0.7s ease-out;
+  }
+}
+@keyframes dockNameIn {
+  from {
+    opacity: 0;
+    transform: translateX(-9px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dockGlow {
+  45% {
+    filter: drop-shadow(0 0 9px #63e3ffae);
+  }
+}

@@ -1,0 +1,6 @@
+.discovery {margin-bottom:16px;min-width:0}
+.discovery h3,.evalGrid h3 {margin:12px 0}
+.evalGrid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;margin:18px 0}
+.evalGrid td,.evalGrid th {text-align:center;padding:12px}
+.evalGrid table {width:100%}
+.evalGrid .hit {background:#17a58e20;font-weight:700}

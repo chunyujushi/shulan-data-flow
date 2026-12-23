@@ -1,0 +1,16 @@
+.analysisBoard:fullscreen{overflow:auto;padding:22px;background:var(--paper,#fff)}
+.boardTile{min-width:0;display:flex;flex-direction:column}
+.boardTile>article{flex:1}
+.boardHandle{display:flex;align-items:center;justify-content:space-between;cursor:grab;opacity:.75;padding:3px 10px}
+@media print{
+body:has(.analysisBoard) .shell :is(aside,header,button,.noPrint,.lanHint){display:none!important}
+body:has(.analysisBoard) :is(main,.shell,#root,section,.cards,.boardTile){display:block!important;overflow:visible!important;height:auto!important;max-height:none!important;width:auto!important;margin:0!important}
+.analysisBoard article{break-inside:avoid;box-shadow:none;margin-bottom:16px}
+}
+
+@media print {
+ body:has(.flowReport) .shell :is(aside,header,button,.heading,details,.ant-pagination,.specialTools),
+ body:has(.flowReport) main article:not(:has(.flowReport)),
+ body:has(.flowReport) article:has(.flowReport)>:not(.flowReport){display:none!important}
+ body:has(.flowReport) :is(main,.shell,#root,section){display:block!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:0!important;width:auto!important}
+}

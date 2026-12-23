@@ -1,0 +1,271 @@
+.churnTotals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+  margin: 18px 0 28px;
+}
+.churnTotals > div {
+  background: #7896a412;
+  padding: 16px;
+  border-radius: 12px;
+}
+.churnTotals > div:first-child {
+  background: #144347;
+  color: #dcfff6;
+}
+.churnTotals strong {
+  font-size: 26px;
+  display: block;
+}
+.churn table {
+  width: 100%;
+  min-width: 680px;
+  text-align: left;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.churn :is(td, th) {
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.churn th:nth-child(2) {
+  width: 34%;
+}
+.churnRate {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-weight: 600;
+}
+.churnRate div {
+  flex: 1;
+  height: 11px;
+  background: #8191ab24;
+  position: relative;
+  border-radius: 6px;
+}
+.churnRate i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+}
+.churnRate em {
+  position: absolute;
+  top: -4px;
+  height: 19px;
+  width: 2px;
+  background: currentColor;
+}
+.churn small,
+.churn p {
+  color: var(--muted);
+}
+.ctWeights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 16px 24px;
+  margin: 18px 0 26px;
+}
+.ctWeights b {
+  float: right;
+}
+.ctWeights div div {
+  height: 6px;
+  background: #8794a425;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+.ctWeights i {
+  display: block;
+  height: 100%;
+  background: #329b90;
+  border-radius: 6px;
+}
+.ctSwitch,
+.ctValue,
+.ctBox button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ctSwitch {
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.ctSwitch small {
+  color: var(--muted);
+  margin-left: 8px;
+}
+.ctValue,
+.ctBox button {
+  justify-content: space-between;
+}
+.ctValue {
+  margin: 5px 0;
+  flex-wrap: wrap;
+}
+.ctMeter {
+  height: 4px;
+  border-radius: 5px;
+  background: #7593ac20;
+  overflow: hidden;
+}
+.ctMeter i {
+  display: block;
+  height: 100%;
+}
+.ctBox strong {
+  font-size: 14px;
+}
+.churn .ctPaths th:nth-child(2) {
+  width: 23%;
+}
+.ctPaths td:not(:first-child) {
+  white-space: nowrap;
+}
+.ctCanvas {
+  container-type: inline-size;
+  overflow: auto;
+  padding: 16px;
+  margin: 12px 0 24px;
+  background: #8392ae0d;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.ctBranch {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-width: max-content;
+  padding: 5px 0;
+}
+.ctKids {
+  padding-left: 36px;
+  position: relative;
+}
+.ctKids:before,
+.ctKids > .ctBranch:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 18px;
+  top: 50%;
+  border-top: 1px solid #93a9ba;
+}
+.ctKids > .ctBranch:before {
+  left: -18px;
+}
+.ctKids > .ctBranch:after {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 0;
+  bottom: 50%;
+  border-left: 1px solid #93a9ba;
+}
+.ctKids > .ctBranch:first-child:after {
+  top: 50%;
+  bottom: 0;
+}
+.ctBox {
+  width: clamp(184px, calc((100cqi - 108px) / 4), 300px);
+  flex: none;
+  border: 1px solid var(--border);
+  border-left: 4px solid;
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.ctBox b {
+  font-size: 16px;
+}
+.ctBox span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.shell .ctBox button {
+  font-weight: 600;
+  border-top: 1px solid var(--border);
+  margin-top: 6px;
+  padding-top: 6px;
+  text-align: left;
+  width: 100%;
+}
+.shell .ctBox button:hover {
+  color: #319d90;
+}
+.ctRules {
+  margin-top: 6px;
+  display: grid;
+  gap: 5px;
+  line-height: 1.55;
+}
+.ctRules > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 7px;
+}
+.ctRules > div > div {
+  text-wrap: pretty;
+}
+.ctBox .ctRules small {
+  background: #38998e18;
+  color: #21746f;
+  padding: 1px 5px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.ctBox .ctRules > div + div small {
+  background: #787bef18;
+  color: #585bb1;
+}
+.dark .ctRules small {
+  color: #8fdccc;
+}
+.dark .ctRules > div + div small {
+  color: #b8bbff;
+}
+.ctEdge {
+  display: none;
+}
+@container (max-width: 850px) {
+  .ctEdge {
+    display: inline-block;
+    margin-right: 8px;
+  }
+  .ctCanvas .ctBranch {
+    display: block;
+    min-width: 0;
+  }
+  .ctCanvas .ctBox {
+    width: 100%;
+  }
+  .ctCanvas .ctKids {
+    padding-left: 18px;
+  }
+  .ctCanvas .ctKids:before {
+    display: none;
+  }
+  .ctCanvas .ctKids > .ctBranch:before {
+    left: -10px;
+    top: 24px;
+    width: 10px;
+  }
+  .ctCanvas .ctKids > .ctBranch:after {
+    left: -10px;
+    top: 0;
+    bottom: calc(100% - 24px);
+  }
+  .ctCanvas .ctKids > .ctBranch:first-child:after {
+    bottom: 0;
+  }
+}

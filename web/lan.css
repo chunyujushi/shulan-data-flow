@@ -1,0 +1,476 @@
+.shell:not(.dark) {
+  background:
+    radial-gradient(ellipse at 85% 0%, #e5ebff, transparent 42%),
+    linear-gradient(125deg, #f4f7ff, #f6f8fc 60%);
+}
+.shell header {
+  backdrop-filter: blur(16px);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+}
+.shell article {
+  border-radius: 19px;
+  box-shadow:
+    0 4px 16px #1a355508,
+    0 2px 4px #12286204;
+}
+.shell .ant-btn-primary {
+  background: linear-gradient(120deg, #5952ed, #6d49e9);
+  box-shadow: 0 5px 13px #554be829;
+}
+.subline {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.stats article {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.stats strong {
+  font-size: clamp(23px, 2.35vw, 35px);
+}
+.stats .waves {
+  width: 47%;
+  height: 52%;
+  position: absolute;
+  right: -4%;
+  bottom: -8%;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #000);
+  transition: transform 0.5s;
+}
+.stats article:hover .waves {
+  transform: scale(1.18) translateY(-5px);
+}
+.shell .statIcon {
+  border-radius: 13px;
+  width: 39px;
+  height: 39px;
+}
+.shell .lan {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 26% 15%, #ffffffcf, transparent 45%),
+    linear-gradient(145deg, #a6f6e8 12%, #81dafa 57%, #779df4);
+  border: 2px solid #e5fcff;
+  box-shadow:
+    0 6px 18px #2889ce40,
+    0 0 0 1px #54cde950,
+    inset 0 -4px 8px #ffffff54;
+  cursor: pointer;
+}
+.shell.dark .lan {
+  background: linear-gradient(145deg, #82eadb, #47b9eb 55%, #587de0);
+  border-color: #b0f4ff;
+  box-shadow: 0 0 20px #39c8f044, inset 0 -4px 8px #ffffff40;
+}
+.pearl {
+  display: block;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  user-select: none;
+}
+.lan .pearl {
+  width: 60px;
+  height: 60px;
+  position: absolute;
+  bottom: 1px;
+  filter: drop-shadow(0 2px 2px #1757a047);
+}
+.lanHint {
+  position: absolute;
+  right: calc(100% + 10px);
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #107f89, #3069bd);
+  color: white;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  font-size: 13px;
+  transform: translateX(5px);
+  transition: 0.16s ease;
+}
+.lan:focus-visible {
+  outline: 3px solid #119eae;
+  outline-offset: 4px;
+}
+.lan:focus-visible .lanHint {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .lan:hover .lanHint {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lan .pearl {
+    transition: transform 0.25s ease;
+  }
+  .lan:hover .pearl,
+  .lan:focus-visible .pearl {
+    transform: translateY(-4px) rotate(-8deg);
+  }
+
+}
+@media (max-width: 630px) {
+  .shell .lan {
+    width: 48px;
+    height: 48px;
+  }
+  .lan .pearl {
+    width: 50px;
+    height: 50px;
+  }
+}
+.lanPanel {
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #9388fc44;
+  background: var(--paper);
+  border-radius: 23px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 52px #2d287023;
+}
+.lanPanel.floating {
+  position: fixed;
+  z-index: 50;
+  bottom: 24px;
+  right: 24px;
+  width: min(426px, calc(100vw - 24px));
+  height: min(632px, calc(100dvh - 48px));
+  box-shadow:
+    0 25px 75px #16165530,
+    0 4px 15px #33307b14;
+  transform-origin: bottom right;
+}
+.lanPanel.large {
+  width: min(598px, calc(100vw - 24px));
+  height: min(780px, calc(100dvh - 48px));
+}
+.fullChat {
+  height: max(500px, calc(100dvh - 194px));
+}
+.lanHead {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  color: white;
+  background:
+    radial-gradient(ellipse at 85% 140%, #85d2ff, transparent 49%),
+    linear-gradient(118deg, #4644cb, #6252ee 52%, #8a5af4);
+}
+.lanHead:before {
+  content: "";
+  position: absolute;
+  inset: -100px -60px -150px 32%;
+  transform: rotate(-20deg);
+  background: repeating-radial-gradient(
+    ellipse at 80% 85%,
+    transparent 0 6px,
+    #ffffff24 7px,
+    transparent 8px
+  );
+  pointer-events: none;
+}
+.floating .lanHead {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.lanHead b {
+  font-size: 17px;
+}
+.lanHead em {
+  font: 500 12px system-ui;
+  opacity: 0.8;
+  margin-left: 3px;
+}
+.lanHead small {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: #fff;
+  font-size: 11px;
+  opacity: 0.9;
+}
+.lanHead i,
+.thinking i {
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: #63ffe3;
+  box-shadow: 0 0 7px #72ffcf;
+}
+.grip {
+  margin-left: auto;
+  opacity: 0.58;
+}
+.shell .lanPanel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: transparent;
+  border-radius: 10px;
+  transition:
+    background 0.18s,
+    transform 0.18s;
+  padding: 7px;
+}
+.shell .lanHead button {
+  background: #ffffff1e;
+  color: white;
+}
+.shell .lanHead button:hover {
+  background: #ffffff44;
+}
+.lanDataset {
+  padding: 11px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.lanDataset svg {
+  color: #8471fa;
+  flex: none;
+}
+.lanDataset span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lanDataset small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.lanBody {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px 20px;
+  background: radial-gradient(ellipse at 40% 0, #8380fb10, transparent 75%);
+  scrollbar-width: thin;
+}
+.lanHead,
+.compose,
+.lanDataset {
+  flex: none;
+}
+.intro {
+  text-align: center;
+  margin: clamp(8px, 4vh, 48px) auto 0;
+  max-width: 480px;
+}
+.intro .pearl {
+  transform: scale(1.38);
+  margin: 15px 0 22px;
+}
+.intro h3 {
+  font-size: 20px;
+}
+.intro p {
+  font-size: 13px;
+  margin: 4px 0 22px;
+}
+.ideas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.shell .ideas button,
+.shell .prompts button {
+  font-size: 13px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 13px 10px;
+  box-shadow: 0 3px 8px #30285a06;
+}
+.ideas svg:first-child {
+  color: #7261f9;
+}
+.ideas button:nth-child(even) svg:first-child {
+  color: #0fb8c1;
+}
+.ideas svg:last-child {
+  margin-left: auto;
+  opacity: 0.45;
+}
+.shell .ideas button:hover,
+.shell .prompts button:hover,
+.shell .reply button:hover {
+  background: #7775ee14;
+  color: #776af9;
+  transform: translateY(-2px);
+}
+.mine {
+  width: fit-content;
+  margin: 4px 0 16px auto;
+  max-width: 88%;
+  background: linear-gradient(106deg, #5856eb, #774ee9);
+  color: white;
+  border-radius: 16px 16px 4px 16px;
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.reply,
+.thinking {
+  margin-bottom: 16px;
+}
+.reply b,
+.thinking {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8472f7;
+}
+.lanMarkdown { font-size: 14px; line-height: 1.75; overflow-wrap: anywhere; margin: 8px 0; }
+.lanMarkdown p { color: inherit; font-size: inherit; line-height: inherit; }
+.lanMarkdown strong {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: inherit;
+}
+.lanMarkdown :is(p,ul,ol,blockquote,pre,.lanTable) { margin: .65em 0; }
+.lanMarkdown :is(p,li) { white-space: pre-line; }
+.lanMarkdown :is(h1,h2,h3,h4,h5,h6) { margin: 1em 0 .45em; font-size: 1.06em; line-height: 1.5; font-weight: 700; }
+.lanMarkdown :is(h1,h2) { font-size: 1.18em; }
+.lanMarkdown > :first-child { margin-top: 0; }
+.lanMarkdown ol { list-style: decimal; padding-left: 1.7em; }
+.lanMarkdown ul { list-style: disc; padding-left: 1.45em; }
+.lanMarkdown li::marker { color: #8374ee; }
+.lanMarkdown li > :is(ul,ol) { margin: .2em 0; }
+.lanMarkdown blockquote { border-left: 3px solid #8978ee; padding: 1px 12px; background: #8578ee10; }
+.lanMarkdown a { color: #786cea; text-decoration: underline; }
+.lanMarkdown code { font: .92em/1.65 Consolas,monospace; }
+.lanMarkdown :not(pre) > code { padding: 2px 5px; border-radius: 5px; background: #8175ee1c; }
+.lanMarkdown pre { padding: 12px; border-radius: 10px; white-space: pre; overflow: auto; color: #e6efff; background: #192740; }
+.lanMarkdown hr { border: 0; border-top: 1px solid #8592bd44; margin: 1em 0; }
+.lanTable { overflow-x: auto; border: 1px solid #8592bd44; border-radius: 9px; }
+.lanTable table { border-collapse: collapse; width: 100%; font-size: .94em; }
+.lanTable :is(th,td) { padding: 7px 10px; min-width: 5em; border-bottom: 1px solid #8592bd30; }
+.lanTable th { background: #8275ee15; white-space: nowrap; }
+.shell .reply button {
+  color: var(--muted);
+}
+.thinking i {
+  background: #9274ff;
+  box-shadow: none;
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+.thinking i:nth-child(2) {
+  animation-delay: 0.24s;
+}
+.thinking i:nth-child(3) {
+  animation-delay: 0.48s;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.2;
+    transform: translateY(-4px);
+  }
+}
+.compose {
+  padding: 10px 16px 12px;
+}
+.prompts {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 9px;
+  flex-wrap: wrap;
+}
+.shell .prompts button {
+  padding: 4px 9px;
+  border-radius: 18px;
+  font-size: 12px;
+}
+.editor {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  border: 1px solid #9990fa60;
+  background: #8874f807;
+  border-radius: 16px;
+  padding: 10px;
+}
+.editor:focus-within {
+  box-shadow: 0 0 0 3px #7363fe15;
+  border-color: #8470ff;
+}
+.shell .editor button {
+  background: linear-gradient(132deg, #586ffe, #8753f3);
+  color: white;
+  border-radius: 12px;
+}
+.shell .editor button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.compose > small {
+  display: block;
+  text-align: center;
+  font-size: 11px;
+  margin-top: 8px;
+}
+.fullChat .lanBody,
+.fullChat .compose {
+  padding-inline: max(20px, calc((100% - 820px) / 2));
+}
+@media (max-width: 630px) {
+  .lanPanel.floating {
+    right: 12px;
+    bottom: 70px;
+    height: min(610px, calc(100dvh - 86px));
+  }
+  .lanHead {
+    padding: 12px;
+  }
+  .grip {
+    visibility: hidden;
+  }
+  .lanHead button:first-of-type {
+    display: none;
+  }
+  .shell .ideas button {
+    font-size: 12px;
+  }
+  .ideas svg:last-child {
+    display: none;
+  }
+  .intro {
+    margin-top: 0;
+  }
+  .shell .statIcon {
+    width: 26px;
+    height: 26px;
+  }
+  .lanBody {
+    padding: 12px;
+  }
+  .shell .lan {
+    bottom: 73px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thinking i {
+    animation: none;
+  }
+}

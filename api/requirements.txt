@@ -1,0 +1,10 @@
+fastapi>=0.115,<1
+uvicorn[standard]
+python-multipart
+pandas>=2.2,<3
+pyarrow
+openpyxl
+xlrd==2.0.2
+sqlalchemy>=2,<3
+httpx
+defusedxml

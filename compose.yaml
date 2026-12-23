@@ -1,0 +1,154 @@
+name: dataflow
+x-backend: &backend
+  image: dataflow-api
+  build: api
+  environment:
+    DATABASE_URL: postgresql+psycopg://flow:flow@postgres/flow
+    SPARK_MASTER: spark://spark-master:7077
+    DATA_DIR: /data
+    TZ: Asia/Shanghai
+    AI_BASE: ${AI_BASE:-https://api.openai.com/v1}
+    AI_KEY: ${AI_KEY:-}
+    AI_MODEL: ${AI_MODEL:-}
+  volumes: [files:/data]
+  restart: on-failure
+x-flink: &flink
+  image: dataflow-flink
+  build: infra
+  environment:
+    FLINK_PROPERTIES: |
+      jobmanager.rpc.address: flink-jobmanager
+      taskmanager.numberOfTaskSlots: 2
+      parallelism.default: 1
+services:
+  energy-db:
+    image: mysql:8.0
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: energy
+      MYSQL_USER: flow
+      MYSQL_PASSWORD: ${ENERGY_PASSWORD}
+    volumes: [energydb:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD","mysqladmin","ping","-h","127.0.0.1"]
+      interval: 5s
+      retries: 30
+      timeout: 4s
+  energy:
+    image: dataflow-energy
+    build: energy
+    environment:
+      DATABASE_URL: postgresql+psycopg://flow:flow@postgres/flow
+      DATA_DIR: /data
+      TZ: Asia/Shanghai
+      ENERGY_PASSWORD: ${ENERGY_PASSWORD}
+      PYTHONPATH: /app
+    volumes: ["files:/data:ro","./energy:/energy:ro","./api:/app:ro"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+      energy-db: {condition: service_healthy}
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: flow
+      POSTGRES_PASSWORD: flow
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","flow"]
+      interval: 4s
+      retries: 20
+  kafka:
+    image: apache/kafka:3.8.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    healthcheck:
+      test: ["CMD-SHELL","/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list"]
+      interval: 10s
+      retries: 15
+      timeout: 15s
+  spark-master:
+    image: apache/spark:3.5.3
+    command: [/opt/spark/bin/spark-class, org.apache.spark.deploy.master.Master, --host, spark-master]
+    ports: ["127.0.0.1:8080:8080"]
+  spark-worker:
+    image: apache/spark:3.5.3
+    command: [/opt/spark/bin/spark-class, org.apache.spark.deploy.worker.Worker, -c, "2", -m, 2G, "spark://spark-master:7077"]
+    depends_on: [spark-master]
+    volumes: [files:/data:ro]
+    ports: ["127.0.0.1:8082:8081"]
+  flink-jobmanager:
+    <<: *flink
+    command: jobmanager
+    ports: ["127.0.0.1:8081:8081"]
+  flink-taskmanager:
+    <<: *flink
+    command: taskmanager
+    depends_on: [flink-jobmanager]
+  flink-submit:
+    <<: *flink
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        rest.address: flink-jobmanager
+        parallelism.default: 1
+    depends_on:
+      kafka: {condition: service_healthy}
+      flink-taskmanager: {condition: service_started}
+    command:
+      - bash
+      - -ec
+      - |
+        until curl -fsS http://flink-jobmanager:8081/jobs > /tmp/jobs; do sleep 2; done
+        if grep -Eq 'RUNNING|CREATED|RESTARTING|INITIALIZING' /tmp/jobs; then
+          echo 'Existing DataFlow job detected'
+          exit 0
+        fi
+        bin/sql-client.sh -f stream.sql | tee /tmp/status
+        grep -q 'Job ID' /tmp/status
+    restart: "on-failure:4"
+  collector:
+    build:
+      context: api
+      dockerfile: Dockerfile.collect
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    networks: [collection]
+  api:
+    networks: [default, collection]
+    <<: *backend
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      collector: {condition: service_started}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/datasets')"]
+      interval: 5s
+      retries: 20
+  worker:
+    <<: *backend
+    command: python -u compute.py
+    depends_on:
+      api: {condition: service_healthy}
+      spark-worker: {condition: service_started}
+      kafka: {condition: service_healthy}
+  web:
+    build: web
+    depends_on: [api]
+    ports: ["127.0.0.1:3000:80"]
+volumes:
+  energydb:
+  files:
+  pg:
+
+networks:
+  collection: {}
+

@@ -1,0 +1,74 @@
+.newsView,
+.newsSplit,
+.newsPick {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.newsView {
+  grid-template-columns: minmax(0, 1fr);
+}
+.newsPick {
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  margin: 16px 0;
+}
+.newsPick label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.newsPick .ant-select {
+  width: 100%;
+}
+.newsSplit {
+  grid-template-columns: repeat(auto-fit, minmax(min(390px, 100%), 1fr));
+}
+.newsButtons,
+.newsRank,
+.newsStack {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.newsButtons {
+  flex-wrap: wrap;
+}
+.newsRank span {
+  width: 65px;
+}
+.newsRank div,
+.newsStack {
+  flex: 1;
+  background: #95a8be22;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.newsRank i,
+.newsStack i {
+  display: block;
+  background: #26877d;
+  height: 10px;
+}
+.newsStack {
+  gap: 0;
+  margin: 6px 0;
+}
+.newsRank b {
+  min-width: 70px;
+  text-align: right;
+}
+.newsTimeline {
+  max-height: 375px;
+  overflow: auto;
+}
+.newsTimeline > div {
+  margin-bottom: 14px;
+}
+.newsView p,
+.newsView small {
+  color: var(--muted);
+}
+.newsView .churnTotals strong {
+  font-size: 21px;
+}

@@ -1,0 +1,188 @@
+.studio {
+  background: var(--paper, #fff);
+  border: 1px solid #8492b32e;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 14px 0;
+  container-type: inline-size;
+}
+.studioWide {
+  position: fixed;
+  inset: 8px;
+  margin: 0;
+  z-index: 990;
+  overflow: auto;
+  box-shadow: 0 0 0 20px #14294455;
+}
+.studioBar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.studio > .studioBar {
+  padding: 14px 16px;
+  border-bottom: 1px solid #8492b32e;
+}
+.studioGrid {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr) 220px;
+  min-height: 550px;
+}
+.studioWide .studioGrid {
+  min-height: calc(100vh - 95px);
+}
+.studioShelf,
+.studioSide {
+  padding: 18px 12px;
+}
+.studioShelf small {
+  display: block;
+  margin: 18px 0 6px;
+  color: #8896ae;
+}
+.studioShelf .ant-btn {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 9px;
+  cursor: grab;
+  margin: 4px 0;
+  height: 37px;
+  box-shadow: none;
+  border-color: #8997b733;
+}
+.studioSide .studioBar {
+  justify-content: space-between;
+}
+.studioSide fieldset {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  margin: 0;
+}
+.studioSide label:not(.ant-checkbox-wrapper) {
+  display: grid;
+  gap: 5px;
+  margin: 13px 0;
+  font-size: 13px;
+}
+.studioSide .ant-select,
+.studioSide .ant-input-number {
+  min-width: 0;
+  width: 100%;
+}
+.studioSide p,
+.studioHint {
+  color: #7e8ca6;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+.studioCanvas {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 95% 0%, #7a81ef14, transparent 55%), #7199cf0d;
+  min-height: 470px;
+}
+.studioCanvas .react-flow {
+  position: absolute !important;
+  inset: 0;
+  background: transparent;
+}
+.studioHint {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  pointer-events: none;
+  font-size: 12px;
+}
+.flowStep {
+  width: 178px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--paper, #fff);
+  border: 1px solid #98a5bd59;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 6px 15px #2846750d;
+  position: relative;
+  transition: box-shadow 0.2s;
+}
+.flowStep.picked,
+.flowStep:hover {
+  border-color: var(--ink);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--ink) 13%, transparent),
+    0 8px 18px #45578614;
+}
+.flowStep > svg {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 11%, transparent);
+  padding: 6px;
+  border-radius: 9px;
+  flex: none;
+}
+.flowStep b {
+  font-size: 15px;
+}
+.flowStep span {
+  display: block;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #8291aa;
+  font-size: 12px;
+}
+.flowStep small {
+  position: absolute;
+  right: 8px;
+  top: -12px;
+  background: var(--paper, #fff);
+  color: #039784;
+  border: 1px solid currentColor;
+  padding: 1px 7px;
+  border-radius: 15px;
+  font-size: 12px;
+}
+.flowStep .react-flow__handle {
+  width: 13px;
+  height: 13px;
+  background: var(--ink);
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.studio .react-flow__edge.selected path {
+  stroke: #724dee !important;
+  stroke-width: 3 !important;
+}
+.studioPlots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(390px, 100%), 1fr));
+}
+.studioPlots article {
+  min-width: 0;
+}
+@container (max-width:850px) {
+  .studioGrid {
+    grid-template-columns: 1fr;
+  }
+  .studioShelf {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    padding: 8px;
+  }
+  .studioShelf small {
+    display: none;
+  }
+  .studioShelf .ant-btn {
+    width: auto;
+  }
+  .studioSide {
+    padding: 12px;
+  }
+}
